@@ -1,7 +1,7 @@
 ---
 layout: post
 title:  "One level of abstraction per function - Simplification"
-date:   2023-08-24 16:40:50 +0100
+date:   2025-12-07 16:40:50 +0100
 categories: Code Quality
 ---
 
@@ -27,8 +27,14 @@ In the examples below, I will try to simplify this principle in detail.
 
 Let's try to simplify a couple of examples to help tackle down and understand this principle.
 
+### **Order processing**
 
 In this example, We will try to explain the principle in the context of order processing, precisely the order shipping feature. Let's do it:
+
+<div style="font-size: 0.85em; color: #666; margin-bottom: 15px; padding: 8px 12px; background-color: #f5f5f5; border-left: 3px solid #999; border-radius: 3px;">
+<strong>ℹ️ Note:</strong> Code examples in this article were syntax-checked and completed with AI assistance to ensure correctness across multiple programming languages.
+<span style="float: right; cursor: help;" uk-tooltip="title: Code examples were syntax-checked and completed with AI assistance; pos: left">ℹ️</span>
+</div>
 
 <div>
 
@@ -98,29 +104,29 @@ public function shipOrder(): void
 {% endcodetab %}
 
 {% codetab Go %}
-{% highlight php %}
-func ShipOrder(order) {      
-    if (order.GetPaymentState == 'paid' && 
-          order.GetShipmentState != 'shipped') {          
-         order.SetAsShipped()
+{% highlight go %}
+func ShipOrder(order Order) {
+    if order.GetPaymentState() == "paid" && 
+       order.GetShipmentState() != "shipped" {
+        order.SetAsShipped()
         
-        var emailTemplate = 'order_shipped'
-        var emailContent = emailTemplateBuilder.build(
+        emailTemplate := "order_shipped"
+        emailContent := emailTemplateBuilder.Build(
             emailTemplate,
-            order
-        ) 
+            order,
+        )
         
-        emailService.notify(
+        emailService.Notify(
             emailContent,
-            Array([order.GetEmail()])
-        );
+            []string{order.GetEmail()},
+        )
         
-        var trackingNumber = trackingNumberService.FetchTrackingNumber(
-            order
-        );
-        order.SetTrackingNumber(trackingNumber);
+        trackingNumber := trackingNumberService.FetchTrackingNumber(
+            order,
+        )
+        order.SetTrackingNumber(trackingNumber)
         
-        order.Save();               
+        order.Save()
     }
 }
 {% endhighlight %}
@@ -141,7 +147,7 @@ def ship_order(self):
 
         self.email_service.notify(
             _email_content,
-            self.order.get_email()
+            [self.order.get_email()]
         )
 
         _tracking_number = self.tracking_number_service.fetch_tracking_number(
@@ -169,7 +175,7 @@ shipOrder() {
         ); 
         this.emailService.notify(
             emailContent,
-            this.order.getEmail()
+            [this.order.getEmail()]
         );
         
         const trackingNumber = this.trackingNumberService.fetchTrackingNumber(
@@ -186,15 +192,15 @@ shipOrder() {
 
 {% codetab Java %}
 {% highlight java %}
-public void shipOrder(order) 
+public void shipOrder(Order order) 
 {
     if (
-        order.getPaymentState() === 'paid' &&
-        order.getShipmentState() !== 'shipped'
+        order.getPaymentState().equals("paid") &&
+        !order.getShipmentState().equals("shipped")
     ) {
         order.setAsShipped();
 
-        String emailTemplate = 'order_shipped';
+        String emailTemplate = "order_shipped";
         String emailContent = emailTemplateBuilder.build(
             emailTemplate,
             order
@@ -217,28 +223,57 @@ public void shipOrder(order)
 
 {% codetab C# %}
 {% highlight csharp %}
-void shipOrder(Order order) 
+void ShipOrder(Order order) 
 {
     if (
-        order.getPaymentState() == "paid" &&
-        order.getShipmentState() != "shipped"
+        order.GetPaymentState() == "paid" &&
+        order.GetShipmentState() != "shipped"
     ) {
-        order.setAsShipped();
+        order.SetAsShipped();
 
         string emailTemplate = "order_shipped";
-        string emailContent = emailTemplateBuilder.build(
+        string emailContent = emailTemplateBuilder.Build(
             emailTemplate,
             order
         );
-        emailService.notify(
+        emailService.Notify(
             emailContent,
-            order.getEmail()
+            order.GetEmail()
         );
 
-        string trackingNumber = trackingNumberService.fetchTrackingNumber(
+        string trackingNumber = trackingNumberService.FetchTrackingNumber(
             order
         );
-        order.setTrackingNumber(trackingNumber);
+        order.SetTrackingNumber(trackingNumber);
+
+        order.Save();
+    }
+}
+{% endhighlight %}
+{% endcodetab %}
+
+{% codetab Rust %}
+{% highlight rust %}
+fn ship_order(order: &mut Order) {
+    if order.get_payment_state() == "paid" && 
+       order.get_shipment_state() != "shipped" {
+        order.set_as_shipped();
+
+        let email_template = "order_shipped";
+        let email_content = email_template_builder.build(
+            email_template,
+            order
+        );
+
+        email_service.notify(
+            &email_content,
+            vec![order.get_email()]
+        );
+
+        let tracking_number = tracking_number_service.fetch_tracking_number(
+            order
+        );
+        order.set_tracking_number(&tracking_number);
 
         order.save();
     }
@@ -250,7 +285,6 @@ void shipOrder(Order order)
 </div>
 
 <div style="text-align: right; position: relative; padding-bottom: 10px">
-    <button class="button" style="position: absolute; right: 0; top: -31px;" uk-toggle="target: #bad-example-1" type="button">View full code</button>
 </div>
 <div id="bad-example-1" hidden>
 <div>
@@ -321,29 +355,29 @@ public function shipOrder(): void
 {% endcodetab %}
 
 {% codetab Go %}
-{% highlight php %}
-func ShipOrder(order) {      
-    if (order.GetPaymentState == 'paid' && 
-          order.GetShipmentState != 'shipped') {          
-         order.SetAsShipped()
+{% highlight go %}
+func ShipOrder(order Order) {
+    if order.GetPaymentState() == "paid" && 
+       order.GetShipmentState() != "shipped" {
+        order.SetAsShipped()
         
-        var emailTemplate = 'order_shipped'
-        var emailContent = emailTemplateBuilder.build(
+        emailTemplate := "order_shipped"
+        emailContent := emailTemplateBuilder.Build(
             emailTemplate,
-            order
-        ) 
+            order,
+        )
         
-        emailService.notify(
+        emailService.Notify(
             emailContent,
-            Array([order.GetEmail()])
-        );
+            []string{order.GetEmail()},
+        )
         
-        var trackingNumber = trackingNumberService.FetchTrackingNumber(
-            order
-        );
-        order.SetTrackingNumber(trackingNumber);
+        trackingNumber := trackingNumberService.FetchTrackingNumber(
+            order,
+        )
+        order.SetTrackingNumber(trackingNumber)
         
-        order.Save();               
+        order.Save()
     }
 }
 {% endhighlight %}
@@ -351,29 +385,28 @@ func ShipOrder(order) {
 
 {% codetab Python %}
 {% highlight python %}
-def ship_order(order):
-    if (order.get_payment_state() == 'paid' and
-       order.get_shipment_state() != 'shipped'):
-        order.set_as_shipped()
+def ship_order(self):
+    if (self.order.get_payment_state() == 'paid' and
+       self.order.get_shipment_state() != 'shipped'):
+        self.order.set_as_shipped()
 
         _email_template = 'order_shipped'
         _email_content = self.email_template_builder.build(
             _email_template,
-            order
+            self.order
         )
 
         self.email_service.notify(
             _email_content,
-            order.get_email()
+            [self.order.get_email()]
         )
 
         _tracking_number = self.tracking_number_service.fetch_tracking_number(
-            order
+            self.order
         )
-        order.set_tracking_number(_tracking_number)
+        self.order.set_tracking_number(_tracking_number)
 
-        order.save()
-
+        self.order.save()
 {% endhighlight %}
 {% endcodetab %}
 
@@ -393,7 +426,7 @@ shipOrder() {
         ); 
         this.emailService.notify(
             emailContent,
-            this.order.getEmail()
+            [this.order.getEmail()]
         );
         
         const trackingNumber = this.trackingNumberService.fetchTrackingNumber(
@@ -410,15 +443,15 @@ shipOrder() {
 
 {% codetab Java %}
 {% highlight java %}
-public void shipOrder(order) 
+public void shipOrder(Order order) 
 {
     if (
-        order.getPaymentState() === 'paid' &&
-        order.getShipmentState() !== 'shipped'
+        order.getPaymentState().equals("paid") &&
+        !order.getShipmentState().equals("shipped")
     ) {
         order.setAsShipped();
 
-        String emailTemplate = 'order_shipped';
+        String emailTemplate = "order_shipped";
         String emailContent = emailTemplateBuilder.build(
             emailTemplate,
             order
@@ -441,28 +474,57 @@ public void shipOrder(order)
 
 {% codetab C# %}
 {% highlight csharp %}
-void shipOrder(Order order) 
+void ShipOrder(Order order) 
 {
     if (
-        order.getPaymentState() == "paid" &&
-        order.getShipmentState() != "shipped"
+        order.GetPaymentState() == "paid" &&
+        order.GetShipmentState() != "shipped"
     ) {
-        order.setAsShipped();
+        order.SetAsShipped();
 
         string emailTemplate = "order_shipped";
-        string emailContent = emailTemplateBuilder.build(
+        string emailContent = emailTemplateBuilder.Build(
             emailTemplate,
             order
         );
-        emailService.notify(
+        emailService.Notify(
             emailContent,
-            order.getEmail()
+            order.GetEmail()
         );
 
-        string trackingNumber = trackingNumberService.fetchTrackingNumber(
+        string trackingNumber = trackingNumberService.FetchTrackingNumber(
             order
         );
-        order.setTrackingNumber(trackingNumber);
+        order.SetTrackingNumber(trackingNumber);
+
+        order.Save();
+    }
+}
+{% endhighlight %}
+{% endcodetab %}
+
+{% codetab Rust %}
+{% highlight rust %}
+fn ship_order(order: &mut Order) {
+    if order.get_payment_state() == "paid" && 
+       order.get_shipment_state() != "shipped" {
+        order.set_as_shipped();
+
+        let email_template = "order_shipped";
+        let email_content = email_template_builder.build(
+            email_template,
+            order
+        );
+
+        email_service.notify(
+            &email_content,
+            vec![order.get_email()]
+        );
+
+        let tracking_number = tracking_number_service.fetch_tracking_number(
+            order
+        );
+        order.set_tracking_number(&tracking_number);
 
         order.save();
     }
@@ -484,7 +546,7 @@ Points reconsidered as levels of abstractions that need extraction out from the 
    - Fires notification from inside the method.
    - Fetch and attach the tracking number to the order.  
 
-Let's do the work and apply this principle to improve the method.
+Let's do the work and apply SLA principle to improve the method.
 
 <div>
 {% codetabs %}
@@ -516,8 +578,8 @@ def notify_customer
   )
 
   @emailService.notify(
-      $emailContent,
-      Array([@order.get_email()])
+      _email_content,
+      [@order.get_email()]
   )
 end
 
@@ -549,8 +611,8 @@ public function shipOrder(): void
 
 private function orderNotShippable(): bool
 {
-    return  $this->order->getPaymentState !== 'paid' ||
-            $this->order->getShipmentState === 'shipped';
+    return  $this->order->getPaymentState() !== 'paid' ||
+            $this->order->getShipmentState() === 'shipped';
 }
 
 private function notifyCustomer(): void
@@ -579,87 +641,133 @@ private function trackOrder(): void
 {% endcodetab %}
 
 {% codetab Go %}
-{% highlight php %}
-func ShipOrder(order) {
-    if (OrderNotShippable(order)) {
+{% highlight go %}
+func ShipOrder(order Order) {
+    if OrderNotShippable(order) {
         return
     }
 
-    order.SetAsShipped();
+    order.SetAsShipped()
 
-    notifyCustomer(order);
-    trackOrder(order);
+    NotifyCustomer(order)
+    TrackOrder(order)
 
-    order.Save();
+    order.Save()
 }
 
-func OrderNotShippable(order) {
-    return  order.GetPaymentState != 'paid' ||
-            order.GetShipmentState == 'shipped';
+func OrderNotShippable(order Order) bool {
+    return order.GetPaymentState() != "paid" ||
+           order.GetShipmentState() == "shipped"
 }
 
-func notifyCustomer(order) {
-    var emailTemplate = 'order_shipped'
-    var emailContent = emailTemplateBuilder.build(
+func NotifyCustomer(order Order) {
+    emailTemplate := "order_shipped"
+    emailContent := emailTemplateBuilder.Build(
         emailTemplate,
-        order
-    );
+        order,
+    )
 
-    emailService.notify(
+    emailService.Notify(
         emailContent,
-        Array([order.GetEmail()])
-    );
+        []string{order.GetEmail()},
+    )
 }
 
-func trackOrder(order) {
-    var trackingNumber = trackingNumberService.FetchTrackingNumber(
-        order
-    );
+func TrackOrder(order Order) {
+    trackingNumber := trackingNumberService.FetchTrackingNumber(
+        order,
+    )
 
-    order.SetTrackingNumber(trackingNumber);
+    order.SetTrackingNumber(trackingNumber)
 }
 {% endhighlight %}
 {% endcodetab %}
 
 {% codetab Python %}
 {% highlight python %}
-def ship_order(order):
-    if (order_not_shippable()):
+def ship_order(self):
+    if self.order_not_shippable():
         return
 
-    order.set_as_shipped()
+    self.order.set_as_shipped()
 
-    notify_customer(order)
-    track_order(order)
+    self.notify_customer()
+    self.track_order()
 
-    order.save()
+    self.order.save()
 
-def order_not_shippable(order):
-    return  order.get_payment_state() != 'paid' or order.get_shipment_state() == 'shipped'
+def order_not_shippable(self):
+    return (self.order.get_payment_state() != 'paid' or 
+            self.order.get_shipment_state() == 'shipped')
 
-def notify_customer(order)
+def notify_customer(self):
     _email_template = 'order_shipped'
     _email_content = self.email_template_builder.build(
         _email_template,
-        order
+        self.order
     )
 
     self.email_service.notify(
         _email_content,
-        order.get_email()
+        [self.order.get_email()]
     )
 
-def track_order()
+def track_order(self):
     _tracking_number = self.tracking_number_service.fetch_tracking_number(
-        order
+        self.order
     )
-    order.set_tracking_number(_tracking_number)
+    self.order.set_tracking_number(_tracking_number)
 {% endhighlight %}
 {% endcodetab %}
 
 {% codetab Nodejs %}
 {% highlight js %}
-shipOrder(order) {
+shipOrder() {
+    if (this.orderNotShippable()) {
+        return;
+    }
+
+    this.order.setAsShipped();
+
+    this.notifyCustomer();
+    this.trackOrder();
+
+    this.order.save();
+}
+
+orderNotShippable() {
+    return this.order.getPaymentState() !== 'paid' ||
+           this.order.getShipmentState() === 'shipped';
+}
+
+notifyCustomer() {
+    const emailTemplate = 'order_shipped';
+    const emailContent = this.emailTemplateBuilder.build(
+        emailTemplate,
+        this.order
+    );
+
+    this.emailService.notify(
+        emailContent,
+        [this.order.getEmail()]
+    );
+}
+
+trackOrder() {
+    const trackingNumber = this.trackingNumberService.fetchTrackingNumber(
+        this.order
+    );
+
+    this.order.setTrackingNumber(trackingNumber);
+}
+{% endhighlight %}
+{% endcodetab %}
+
+
+{% codetab Java %}
+{% highlight java %}
+public void shipOrder(Order order)
+{
     if (orderNotShippable(order)) {
         return;
     }
@@ -672,61 +780,13 @@ shipOrder(order) {
     order.save();
 }
 
-orderNotShippable(order)
+private boolean orderNotShippable(Order order)
 {
-    return  order.getPaymentState === 'paid' &&
-            order.getShipmentState !== 'shipped';
+    return !order.getPaymentState().equals("paid") ||
+           order.getShipmentState().equals("shipped");
 }
 
-notifyCustomer(order)
-{
-    const emailTemplate = 'order_shipped';
-    const emailContent = this.emailTemplateBuilder.build(
-        emailTemplate,
-        order
-    );
-
-    this.emailService.notify(
-        emailContent,
-        order.getEmail()
-    );
-}
-
-trackOrder(order)
-{
-    const trackingNumber = this.trackingNumberService.fetchTrackingNumber(
-        order
-    );
-
-    order.setTrackingNumber(trackingNumber);
-}
-{% endhighlight %}
-{% endcodetab %}
-
-
-{% codetab Java %}
-{% highlight java %}
-public void shipOrder()
-{
-    if (orderNotShippable()) {
-        return;
-    }
-
-    order.setAsShipped();
-
-    notifyCustomer();
-    trackOrder();
-
-    order.save();
-}
-
-private boolean orderNotShippable()
-{
-    return order.getPaymentState() == "paid" &&
-           order.getShipmentState() != "shipped";
-}
-
-private void notifyCustomer()
+private void notifyCustomer(Order order)
 {
     String emailTemplate = "order_shipped";
     String emailContent = emailTemplateBuilder.build(
@@ -740,7 +800,7 @@ private void notifyCustomer()
     );
 }
 
-private void trackOrder()
+private void trackOrder(Order order)
 {
     String trackingNumber = trackingNumberService.fetchTrackingNumber(
         order
@@ -753,46 +813,89 @@ private void trackOrder()
 
 {% codetab C# %}
 {% highlight csharp %}
-void shipOrder(Order order)
+void ShipOrder(Order order)
 {
-    if (orderNotShippable()) {
-        return
+    if (OrderNotShippable(order)) {
+        return;
     }
 
-    order.setAsShipped();
+    order.SetAsShipped();
 
-    notifyCustomer(order);
-    trackOrder(order);
+    NotifyCustomer(order);
+    TrackOrder(order);
+
+    order.Save();
+}
+
+bool OrderNotShippable(Order order)
+{
+    return order.GetPaymentState() != "paid" ||
+           order.GetShipmentState() == "shipped";
+}
+
+void NotifyCustomer(Order order)
+{
+    string emailTemplate = "order_shipped";
+    string emailContent = emailTemplateBuilder.Build(
+        emailTemplate,
+        order
+    );
+    emailService.Notify(
+        emailContent,
+        order.GetEmail()
+    );
+}
+
+void TrackOrder(Order order)
+{
+    string trackingNumber = trackingNumberService.FetchTrackingNumber(
+        order
+    );
+
+    order.SetTrackingNumber(trackingNumber);
+}
+{% endhighlight %}
+{% endcodetab %}
+
+{% codetab Rust %}
+{% highlight rust %}
+fn ship_order(order: &mut Order) {
+    if order_not_shippable(order) {
+        return;
+    }
+
+    order.set_as_shipped();
+
+    notify_customer(order);
+    track_order(order);
 
     order.save();
 }
 
-boolean orderNotShippable(Order order)
-{
-    return  order.getPaymentState() != 'paid' ||
-            order.getShipmentState() == 'shipped';
+fn order_not_shippable(order: &Order) -> bool {
+    order.get_payment_state() != "paid" ||
+    order.get_shipment_state() == "shipped"
 }
 
-void notifyCustomer(Order order)
-{
-    string emailTemplate = 'order_shipped';
-    string emailContent = emailTemplateBuilder.build(
-        emailTemplate,
-        order
-    );
-    emailService.notify(
-        emailContent,
-        order.getEmail()
-    );
-}
-
-void trackOrder(Order order)
-{
-    string trackingNumber = trackingNumberService.fetchTrackingNumber(
+fn notify_customer(order: &Order) {
+    let email_template = "order_shipped";
+    let email_content = email_template_builder.build(
+        email_template,
         order
     );
 
-    order.setTrackingNumber(trackingNumber);
+    email_service.notify(
+        &email_content,
+        vec![order.get_email()]
+    );
+}
+
+fn track_order(order: &mut Order) {
+    let tracking_number = tracking_number_service.fetch_tracking_number(
+        order
+    );
+
+    order.set_tracking_number(&tracking_number);
 }
 {% endhighlight %}
 {% endcodetab %}
@@ -801,7 +904,5 @@ void trackOrder(Order order)
 </div>
 
 It looks so much better!
-
-So let's close look at what we have done to improve this method. 
 
 Every line now in ship method is no more detailed than other lines. That means they are all on the same level of abstraction.
