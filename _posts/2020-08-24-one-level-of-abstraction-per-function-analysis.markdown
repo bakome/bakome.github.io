@@ -5,31 +5,31 @@ date:   2025-12-07 16:40:50 +0100
 categories: Code Quality
 ---
 
-Writing code is all about abstractions. Abstraction helps programmers write better and well-designed code.
+Writing code is all about abstractions. Abstraction helps programmers write better, well-designed code.
 
-One of the main principles that every developer needs to follow for tackling down code complexity and avoid code smells is to follow the very basic one named "One level of, abstraction" or better know as "SLA - Single Level of Abstraction."
-It's a powerful concept, and like all other powerful concepts, it comes with a price.  If not used well, it can cause damage too. 
+One of the main principles that every developer needs to follow for reducing code complexity and avoiding code smells is the fundamental principle called "One level of abstraction" or better known as "SLA - Single Level of Abstraction."
+It's a powerful concept, and like all other powerful concepts, it comes with a price. If not used well, it can also cause damage. 
 
-The main idea of this principle is to avoid mixing up multiple levels of abstractions in one method. 
-As with any other principle, this one is not mandatory for use, but the benefits from following this one are enormous. Following this principle brings benefits, but most important, it can help increase the readability and simplicity of the code.
+The main idea of this principle is to avoid mixing multiple levels of abstraction in one method. 
+As with any other principle, this one is not mandatory for use, but the benefits from following it are enormous. Most importantly, it can help increase the readability and simplicity of the code.
 
 Excellent code readability and simplicity are often the most difficult to achieve, but always striving for them is priceless for the future of programming.
 
-If followed, this principle ensures that functions are doing one and only one thing, and they do that well.
+If followed, this principle ensures that functions do one and only one thing, and they do it well.
 
-Even it sounds simple, in reality, this principle can be hard to understand and followed.
+Even though it sounds simple, in reality, this principle can be hard to understand and follow.
  
-In the examples below, I will try to simplify this principle in detail.
+In the examples below, I will explain this principle in detail through practical examples.
 
 #### *"Mixing levels of abstraction within a function is always confusing." - Robert C. Martin*
 
 # **Simplification**
 
-Let's try to simplify a couple of examples to help tackle down and understand this principle.
+Let's try to simplify a couple of examples to help break down and understand this principle.
 
 ### **Order processing**
 
-In this example, We will try to explain the principle in the context of order processing, precisely the order shipping feature. Let's do it:
+In this example, we will explain the principle in the context of order processing, specifically the order shipping feature. Let's do it:
 
 <div style="font-size: 0.85em; color: #666; margin-bottom: 15px; padding: 8px 12px; background-color: #f5f5f5; border-left: 3px solid #999; border-radius: 3px;">
 <strong>ℹ️ Note:</strong> Code examples in this article were syntax-checked and completed with AI assistance to ensure correctness across multiple programming languages.
@@ -539,12 +539,12 @@ fn ship_order(order: &mut Order) {
 The code above makes it crystal clear that the method used for shipping orders is doing a lot.
 In other words, it has multiple levels of abstractions inside method implementation.
 
-Points reconsidered as levels of abstractions that need extraction out from the ship order method:
+The following points represent different levels of abstraction that need to be extracted from the ship order method:
 
-   - Details of the code that is responsible for checking if the order is ready for shipping.
-   - Builds the email template needed for shipped order notification.
-   - Fires notification from inside the method.
-   - Fetch and attach the tracking number to the order.  
+   - The code responsible for checking if the order is ready for shipping.
+   - Building the email template needed for shipped order notification.
+   - Sending the notification from inside the method.
+   - Fetching and attaching the tracking number to the order.  
 
 Let's do the work and apply SLA principle to improve the method.
 
@@ -905,4 +905,4 @@ fn track_order(order: &mut Order) {
 
 It looks so much better!
 
-Every line now in ship method is no more detailed than other lines. That means they are all on the same level of abstraction.
+Every line in the ship method is now at the same level of detail as the other lines. This means they are all on the same level of abstraction.
