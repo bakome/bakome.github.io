@@ -6,9 +6,95 @@
 title: Aleksandar Bako Markovski
 name: Aleksandar Bako Markovski
 
-# Short bio or description (displayed in the header)
-description: Clean and quality code enthusiast
-quote: "\"The road to software hell is paved with bad code\""
+# Short bio. Used in the page description.
+description: Notes on software, cloud platforms, and data by Aleksandar Bako Markovski.
+role: Software, platforms, DevOps, Cloud, AI, and ML
+quote: The road to software hell is paved with bad code
+lede: 16+ years on software, cloud platforms, and data. The notes are about systems that stay understandable.
+location: Global
+years: 16+ years
+now: Cloud and platform architecture at Cinchio.
+codecare: https://codecare.substack.com
+
+practices:
+  - label: Languages
+    value: PHP, JavaScript, TypeScript, Go, Python, C++, Java, Erlang
+  - label: Cloud
+    value: AWS, GCP, Azure, Kubernetes, Terraform, Docker
+  - label: Data
+    value: PostgreSQL, Kafka, Airflow, BigQuery, Redis
+  - label: Method
+    value: Domain-driven design, TDD, BDD, platform engineering
+  - label: Research
+    value: Language models, LangGraph, augmented reality
+
+roles:
+  - years: "2022–"
+    current: true
+    org: Cinchio
+    where: Denver
+    title: Cloud architect and platform engineer
+    detail: Multi-region infrastructure on Kubernetes, Terraform, and AWS. Pipelines with Airflow.
+  - years: "2025–2026"
+    org: Oobo.AI
+    where: New York
+    title: Chief technology officer
+    detail: Ended in 2026. Technology direction for AI that reads repositories and how developers work. Python and LangGraph.
+  - years: "2021–22"
+    org: Netcetera
+    where: Zürich
+    title: Senior software engineer
+    detail: Enterprise systems, with domain-driven design as the working method.
+  - years: "2015–21"
+    org: GSIX Solutions
+    where: Global
+    title: Engineer and technical lead
+    detail: System design, architecture, and the delivery practice across several products.
+  - years: "2015"
+    org: Independent
+    where: Clients abroad
+    title: Software engineer
+    detail: Software and cloud infrastructure, including the pipelines that shipped it.
+  - years: "2011–15"
+    org: Asidus
+    where: Bitola
+    title: Web developer
+    detail: Applications in PHP and MySQL, and the Linux servers they ran on.
+
+systems:
+  - years: "2025–26"
+    title: Repository agents
+    detail: Python and LangGraph agents that read a codebase and developer metrics through Git.
+  - years: "2024"
+    title: A Go reverse proxy
+    detail: Rate limits, an audit trail, and dynamic rewriting.
+  - years: "2022–25"
+    title: Multi-cloud and ETL
+    detail: Platforms across AWS, GCP, and Azure for digital assets, including AR and VR.
+  - years: "2022"
+    title: Infrastructure as code
+    detail: Terraform for more than 140 AWS resources, BuildKite, and Kubernetes for staging and production.
+  - years: "2020"
+    title: Many stores, one platform
+    detail: Kubernetes and Helm for more than 40 commerce systems on AWS.
+  - years: "2017"
+    title: Distributed monitoring
+    detail: Erlang, Laravel, and Redis, watching a fleet of servers.
+
+experiments:
+  - A Kubernetes operator that runs application tests on a cluster
+  - A machine-learning extension for PHP, written in C
+  - An Ethereum contract for time-based savings
+  - An augmented-reality prototype that finds a logo and draws on it
+  - An Alexa skill for air quality
+
+study:
+  - years: "2007–10"
+    place: Technical Faculty, Bitola
+    detail: Bachelor's degree
+  - years: "2011–"
+    place: Faculty of Computer Science and Engineering
+    detail: Master's studies
 
 # URL of your avatar or profile pic (you could use your GitHub profile pic)
 avatar: /images/bako-img.png
@@ -25,7 +111,7 @@ footer-links:
   flickr:
   github: bakome
   instagram:
-  linkedin:
+  linkedin: amarkovski
   pinterest:
   rss: # just type anything here for a working RSS icon
   twitter: _bak0
@@ -74,11 +160,6 @@ kramdown:
 sass:
   style: :expanded # You might prefer to minify using :compressed
 
-# Use the following plug-ins
-plugins:
-  - jekyll-sitemap # Create a sitemap using the official Jekyll sitemap gem
-  - jekyll-feed # Create an Atom feed using the official Jekyll feed gem
-
 # Exclude these files from your production _site
 exclude:
   - Gemfile
@@ -92,4 +173,5 @@ collections:
     output: true
 
 plugins:
+  - jekyll-feed
   - jekyll-code-tabs

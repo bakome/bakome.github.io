@@ -1,0 +1,111 @@
+---
+layout: default
+---
+
+<article class="page profile">
+  <header class="profile-top">
+    <span class="profile-frame">
+      <img src="{{ site.avatar | relative_url }}" alt="{{ site.name }}" width="280" height="340">
+    </span>
+    <div class="page-head">
+      <p class="kicker">{{ site.location }} · {{ site.years }}</p>
+      <h1>{{ site.name }}</h1>
+      {% if site.now %}
+        <p class="now"><span>Now</span> {{ site.now }}</p>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="entry">
+    {{ content }}
+  </div>
+
+  {% if site.roles %}
+    <section class="record-block" aria-labelledby="record-heading">
+      <div class="section-label">
+        <h2 id="record-heading">Record</h2>
+        <span>{{ site.roles.size }}</span>
+      </div>
+      <ol class="record">
+        {% for role in site.roles %}
+          <li>
+            <div class="record-when">
+              {{ role.years }}
+              {% if role.current %}<span class="record-now">Now</span>{% endif %}
+            </div>
+            <div>
+              <h3>{{ role.org }}</h3>
+              <p class="record-role">{{ role.title }} · {{ role.where }}</p>
+              <p>{{ role.detail }}</p>
+            </div>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
+
+  {% if site.systems %}
+    <section aria-labelledby="systems-heading">
+      <div class="section-label">
+        <h2 id="systems-heading">Selected systems</h2>
+      </div>
+      <ol class="systems">
+        {% for system in site.systems %}
+          <li>
+            <span>{{ system.years }}</span>
+            <p><strong>{{ system.title }}.</strong> {{ system.detail }}</p>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
+
+  {% if site.experiments %}
+    <section aria-labelledby="bench-heading">
+      <div class="section-label">
+        <h2 id="bench-heading">On the bench</h2>
+      </div>
+      <ul class="bench">
+        {% for item in site.experiments %}
+          <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if site.practices %}
+    <section class="practices" aria-labelledby="practice-heading">
+      <div class="section-label">
+        <h2 id="practice-heading">Practice</h2>
+      </div>
+      <dl>
+        {% for item in site.practices %}
+          <div class="practice">
+            <dt>{{ item.label }}</dt>
+            <dd>{{ item.value }}</dd>
+          </div>
+        {% endfor %}
+      </dl>
+    </section>
+  {% endif %}
+
+  {% if site.study %}
+    <section aria-labelledby="study-heading">
+      <div class="section-label">
+        <h2 id="study-heading">Study</h2>
+      </div>
+      <ol class="systems">
+        {% for item in site.study %}
+          <li>
+            <span>{{ item.years }}</span>
+            <p><strong>{{ item.detail }}.</strong> {{ item.place }}</p>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
+
+  <p class="post-end">
+    <a href="mailto:{{ site.footer-links.email }}">Email</a>
+  </p>
+</article>

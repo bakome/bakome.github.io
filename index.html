@@ -2,21 +2,43 @@
 layout: default
 ---
 
-<div class="quote">
-	{{site.quote}}
-</div>
+<header class="intro">
+  <blockquote class="epigraph">
+    <p>{{ site.quote }}</p>
+  </blockquote>
+  <p class="lede">{{ site.lede }}</p>
+  {% if site.now %}
+    <p class="now"><span>Now</span> {{ site.now }} Working globally.</p>
+  {% endif %}
+</header>
 
-<div class="posts">
+<section class="log" aria-labelledby="notes-heading">
+  <div class="section-label">
+    <h2 id="notes-heading">Notes</h2>
+    <span>{% assign n = site.posts.size %}{% if n < 10 %}0{% endif %}{{ n }}</span>
+  </div>
+
   {% for post in site.posts %}
-    <article class="post">
-
-      <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
-
-      <div class="entry">
-        {{ post.excerpt }}
+    <article class="log-item">
+      <time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+      <div>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p class="excerpt">{{ post.excerpt | strip_html | normalize_whitespace }}</p>
+        {% if post.categories %}
+          <p class="log-cat">{{ post.categories | first }}</p>
+        {% endif %}
       </div>
-
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
     </article>
   {% endfor %}
-</div>
+</section>
+
+<section class="principle" id="heuristic" aria-labelledby="heuristic-heading" data-pool="{{ '/assets/data/heuristics.json' | relative_url }}">
+  <div class="section-label">
+    <h2 id="heuristic-heading">Heuristic</h2>
+    <button type="button" class="heuristic-again" id="heuristic-again">Another</button>
+  </div>
+  <h2 id="heuristic-title">One level of abstraction</h2>
+  <div class="entry" id="heuristic-text">
+    <p>A function should do one thing, and every statement in it should sit at the same level of detail. Mixing a business rule with a low-level call makes the reader change altitude on every line.</p>
+  </div>
+</section>

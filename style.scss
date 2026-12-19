@@ -1,339 +1,933 @@
 ---
 ---
 
-//
-// IMPORTS
-//
-
 @import "reset";
 @import "variables";
-// Syntax highlighting @import is at the bottom of this file
 
-/**************/
-/* BASE RULES */
-/**************/
+:root {
+  color-scheme: light;
+}
 
 html {
   font-size: 100%;
 }
 
 body {
-	background: $white;
-  font: 18px/1.4 $helvetica;
-  color: $darkGray;
+  min-height: 100vh;
+  background: $bg;
+  color: $ink;
+  font-family: $serif;
+  font-weight: 400;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
 }
 
-.container {
-  margin: 0 auto;
-  max-width: 740px;
-  padding: 0 10px;
-  width: 100%;
+::selection {
+  background: rgba(122, 59, 46, 0.16);
+  color: $ink;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: $helveticaNeue;
-  color: $darkerGray;
-  font-weight: bold;
-
-  line-height: 1.7;
-  margin: 1em 0 15px;
-  padding: 0;
-
-  @include mobile {
-    line-height: 1.4;
-  }
+:focus-visible {
+  outline: 2px solid $accent;
+  outline-offset: 3px;
 }
 
-h1 {
-  font-size: 30px;
-  a {
-    color: inherit;
-  }
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 20;
+  padding: 0.45rem 0.7rem;
+  background: $bg;
+  color: $accent;
+  font-family: $sans;
+  font-size: 0.85rem;
+  text-decoration: none;
 }
 
-h2 {
-  font-size: 24px;
+.skip:focus {
+  top: 0.8rem;
 }
 
-h3 {
-  font-size: 20px;
-}
-
-h4 {
-  font-size: 18px;
-  color: $gray;
-}
-
-p {
-  margin: 25px 0;
+.shell {
+  width: min(40.5rem, calc(100% - 2.75rem));
+  margin-inline: auto;
 }
 
 a {
-  color: $blue;
+  color: inherit;
   text-decoration: none;
-	cursor: pointer;
-  &:hover, &:active {
-    color: $blue;
-  }
 }
 
-ul, ol {
-  margin: 15px 0;
-  padding-left: 30px;
+.mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.35rem 0 1.15rem;
 }
 
-ul {
-  list-style-type: disc;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
 }
 
-ol {
-  list-style-type: decimal;
+.brand:hover .brand-name {
+  color: $accent;
 }
 
-ol ul, ul ol, ul ul, ol ol {
+.portrait {
+  flex: none;
+  width: 3.15rem;
+  height: 3.15rem;
+}
+
+.portrait img,
+.profile-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(28, 25, 21, 0.08);
+}
+
+.portrait img {
+  object-position: 44% 28%;
+  border-radius: 50%;
+}
+
+.profile-frame img {
+  object-position: 40% 22%;
+  border-radius: 14px;
+}
+
+.brand-name {
+  display: block;
+  font-family: $serif;
+  font-size: 1.35rem;
+  font-weight: 550;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: $ink;
+}
+
+.brand-role {
+  display: block;
+  margin-top: 0.28rem;
+  color: $faint;
+  font-family: $sans;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+.mast nav {
+  display: flex;
+  gap: 1.15rem;
+  flex: none;
+  font-family: $sans;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.mast nav a {
+  color: $faint;
+}
+
+.mast nav a:hover,
+.mast nav a[aria-current="page"] {
+  color: $ink;
+}
+
+main {
+  padding: 1.6rem 0 0.5rem;
+  min-width: 0;
+}
+
+.intro h1,
+.page-head h1,
+.entry h1 {
+  font-family: $serif;
+  font-weight: 550;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  color: $ink;
+}
+
+.intro h1 {
+  max-width: 11em;
+  margin: 0.4rem 0 1.1rem;
+  font-size: clamp(2.55rem, 6vw, 3.45rem);
+}
+
+.epigraph {
+  max-width: 22em;
+  margin: 0 0 1.15rem;
+}
+
+.epigraph p {
   margin: 0;
+  color: $muted;
+  font-family: $serif;
+  font-style: italic;
+  font-weight: 450;
+  font-size: clamp(1.28rem, 2.2vw, 1.5rem);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
 }
 
-ul ul, ol ul {
-  list-style-type: circle;
+.lede {
+  max-width: 38em;
+  margin: 0;
+  color: $muted;
+  font-size: 1.08rem;
+  line-height: 1.6;
 }
 
-em, i {
+.now {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.65rem;
+  align-items: baseline;
+  margin: 1.25rem 0 0;
+  color: $muted;
+  font-family: $sans;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.now span {
+  flex: none;
+  color: $accent;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.section-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 3.25rem 0 0;
+  color: $ink;
+  font-family: $serif;
+  font-size: 1.35rem;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+
+.section-label h2 {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.section-label span {
+  color: $faint;
+  font-family: $sans;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.log-item {
+  display: grid;
+  grid-template-columns: 6.2rem 1fr;
+  gap: 0.85rem 1.25rem;
+  padding: 1.2rem 0;
+  border-top: 1px solid $line;
+}
+
+.log-item:first-of-type {
+  margin-top: 0.7rem;
+}
+
+.log-item time,
+.log-cat,
+.post-end,
+.page-head time {
+  font-family: $sans;
+  font-size: 0.82rem;
+  color: $faint;
+}
+
+.log-item time {
+  padding-top: 0.35rem;
+}
+
+.log-item h3 {
+  margin: 0 0 0.35rem;
+  font-family: $serif;
+  font-size: 1.32rem;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.log-item h3 a {
+  color: $ink;
+}
+
+.log-item h3 a:hover {
+  color: $accent;
+}
+
+.log-item .excerpt {
+  margin: 0;
+  color: $muted;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.log-cat {
+  margin: 0.5rem 0 0;
+  letter-spacing: 0.04em;
+}
+
+.principle {
+  margin-top: 3rem;
+  padding-top: 0.2rem;
+}
+
+.principle .section-label {
+  margin-top: 0;
+}
+
+.principle > h2 {
+  margin: 0.85rem 0 0.4rem;
+  font-family: $serif;
+  font-size: 1.4rem;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.principle > h2 a:hover {
+  color: $accent;
+}
+
+.principle .entry {
+  color: $muted;
+  font-size: 1.05rem;
+}
+
+.heuristic-again {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $faint;
+  font-family: $sans;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.heuristic-again:hover {
+  color: $accent;
+}
+
+.page-head {
+  margin-bottom: 1.4rem;
+}
+
+.kicker {
+  margin: 0 0 0.55rem;
+  color: $accent;
+  font-family: $sans;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.page-head h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4.4vw, 2.65rem);
+}
+
+.profile-top .page-head {
+  margin-bottom: 0;
+}
+
+.profile-top h1 {
+  font-size: clamp(1.9rem, 4vw, 2.45rem);
+}
+
+.page-head time {
+  display: block;
+  margin-top: 0.75rem;
+}
+
+.profile-top {
+  display: grid;
+  grid-template-columns: 8.25rem 1fr;
+  gap: 1.2rem 1.4rem;
+  align-items: end;
+  margin: 0.3rem 0 1.8rem;
+}
+
+.profile-frame {
+  width: 8.25rem;
+  height: 10.4rem;
+}
+
+.entry {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.entry p,
+.entry ul,
+.entry ol,
+.entry blockquote,
+.entry pre,
+.entry table {
+  margin: 1.05em 0;
+}
+
+.entry h2,
+.entry h3,
+.entry h4 {
+  font-family: $serif;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: $ink;
+}
+
+.entry h2 {
+  margin: 2rem 0 0.45rem;
+  font-size: 1.55rem;
+}
+
+.entry h3 {
+  margin: 1.6rem 0 0.35rem;
+  font-size: 1.25rem;
+}
+
+.entry h4 {
+  margin: 1.35rem 0 0.3rem;
+  font-size: 1.08rem;
+}
+
+.entry th,
+.entry td {
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  border-bottom: 1px solid $line;
+  font-family: $sans;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  text-align: left;
+  vertical-align: top;
+}
+
+.entry th {
+  font-weight: 650;
+  color: $ink;
+}
+
+.entry td:first-child {
+  color: $ink;
+  font-weight: 600;
+  width: 7.5rem;
+}
+
+.entry a {
+  color: $accent;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  text-decoration-color: $accent-soft;
+}
+
+.entry a:hover {
+  text-decoration-color: $accent;
+}
+
+.entry strong,
+.entry b {
+  font-weight: 650;
+}
+
+.entry em,
+.entry i {
   font-style: italic;
 }
 
-strong, b {
-  font-weight: bold;
+.entry ul,
+.entry ol {
+  padding-left: 1.2rem;
 }
 
-img {
+.entry ul {
+  list-style: disc;
+}
+
+.entry ol {
+  list-style: decimal;
+}
+
+.entry li {
+  margin: 0.28em 0;
+}
+
+.entry li::marker {
+  color: $accent;
+}
+
+.entry blockquote {
+  margin-left: 0;
+  padding-left: 1rem;
+  border-left: 2px solid $accent;
+  color: $muted;
+  font-style: italic;
+  font-size: 1.18rem;
+  line-height: 1.45;
+}
+
+.entry hr {
+  border: 0;
+  border-top: 1px solid $line;
+  margin: 2rem 0;
+}
+
+.entry img {
   max-width: 100%;
+  height: auto;
 }
 
-// Fixes images in popup boxes from Google Translate
-.gmnoprint img {
-  max-width: none;
+.entry code {
+  font-family: $mono;
+  font-size: 0.84em;
+  padding: 0.08em 0.32em;
+  background: rgba(122, 59, 46, 0.08);
+  border-radius: 4px;
 }
 
-.date {
-  font-style: italic;
-  color: $gray;
+.highlight code,
+.entry .highlight code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+  border-radius: 0;
 }
 
-// Specify the color of the selection
-::-moz-selection {
-  color: $black;
-  background: $lightGray;
-}
-::selection {
-  color: $black;
-  background: $lightGray;
-}
-
-// Nicolas Gallagher's micro clearfix hack
-// http://nicolasgallagher.com/micro-clearfix-hack/
-.clearfix:before,
-.clearfix:after {
-    content: " ";
-    display: table;
+.aside-note {
+  margin: 1.15rem 0 1.3rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 8px;
+  background: rgba(28, 25, 21, 0.04);
+  color: $muted;
+  font-family: $sans;
+  font-size: 0.86rem;
+  line-height: 1.5;
 }
 
-.clearfix:after {
-    clear: both;
+.aside-note strong {
+  color: $ink;
+  font-weight: 600;
 }
 
-/*********************/
-/* LAYOUT / SECTIONS */
-/*********************/
-
-//
-// .masthead
-//
-
-.wrapper-masthead {
-  margin-bottom: 50px;
+.post-end {
+  margin-top: 2.6rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid $line;
+  font-family: $sans;
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 
-.masthead {
-  padding: 20px 0;
-  border-bottom: 1px solid $lightGray;
-
-  @include mobile {
-    text-align: center;
-  }
+.post-end a:hover {
+  color: $accent;
 }
 
-.site-avatar {
-  float: left;
-  width: 70px;
-  height: 70px;
-  margin-right: 15px;
-
-  @include mobile {
-    float: none;
-    display: block;
-    margin: 0 auto;
-  }
-
-  img {
-	margin-top: 12px;
-    border-radius: 5px;
-  }
+.practices {
+  margin-top: 0.4rem;
 }
 
-.site-info {
-  float: left;
-
-  @include mobile {
-    float: none;
-    display: block;
-    margin: 0 auto;
-  }
+.record,
+.systems,
+.bench {
+  list-style: none;
+  margin: 0.7rem 0 0;
+  padding: 0;
 }
 
-.site-name {
-  margin: 0;
-  color: $darkGray;
-  cursor: pointer;
-  font-family: $helveticaNeue;
-  font-weight: 300;
-  font-size: 28px;
-  letter-spacing: 1px;
+.record li,
+.systems li {
+  display: grid;
+  grid-template-columns: 5.2rem 1fr;
+  gap: 0.35rem 1.1rem;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid $line;
 }
 
-.site-description {
-  margin: -5px 0 0 0;
-  color: $gray;
-  font-size: 16px;
-
-  @include mobile {
-    margin: 3px 0;
-  }
+.record-when,
+.systems span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding-top: 0.28rem;
+  color: $faint;
+  font-family: $sans;
+  font-size: 0.82rem;
+  font-weight: 500;
 }
 
-nav {
-  float: right;
-  margin-top: 23px; // @TODO: Vertically middle align
-  font-family: $helveticaNeue;
-  font-size: 18px;
-
-  @include mobile {
-    float: none;
-    margin-top: 9px;
-    display: block;
-    font-size: 16px;
-  }
-
-  a {
-    margin-left: 20px;
-    color: $darkGray;
-    text-align: right;
-    font-weight: 300;
-    letter-spacing: 1px;
-
-    @include mobile {
-      margin: 0 10px;
-      color: $blue;
-    }
-  }
-}
-
-//
-// .main
-//
-
-.posts > .post {
-  padding-bottom: 2em;
-  border-bottom: 1px solid $lightGray;
-}
-
-.posts > .post:last-child {
-  padding-bottom: 1em;
-  border-bottom: none;
-}
-
-.post {
-  blockquote {
-    margin: 1.8em .8em;
-    border-left: 2px solid $gray;
-    padding: 0.1em 1em;
-    color: $gray;
-    font-size: 22px;
-    font-style: italic;
-  }
-
-  .comments {
-    margin-top: 10px;
-  }
-
-  .read-more {
-    text-transform: uppercase;
-    font-size: 15px;
-  }
-}
-
-.wrapper-footer {
-  margin-top: 50px;
-  border-top: 1px solid #ddd;
-  border-bottom: 1px solid #ddd;
-  background-color: $lightGray;
-}
-
-footer {
-  padding: 20px 0;
-  text-align: center;
-}
-
-.quote {
-    text-align: center;
-    font-style: italic;
-    font-family: -webkit-body;
-    font-size: 30px;
-}
-
-.post {
-	h1 {
-	    line-height: 1.2 !important;
-	}
-}
-
-.footer-widget-item {
-	margin-bottom: 35px;
-
-	h4 {
-		font-weight: bold;
-		font-style: italic;
-		margin: 0.5em 0 0;
-	}
-
-	.footer-widget-item-content {
-		font-size: 15px;
-		color: #666
-	}
-
-	p {
-		margin: 5px 0;
-	}
-}
-
-.button {
-  background-color: #EEE;
-  color: #268BD2;
-  padding: 8px 22px;
-  text-align: center;
-  text-decoration: none;
+.record-now {
   display: inline-block;
-  font-size: 16px;
-  border: 1px solid #ddd;
-  -moz-box-shadow: 3px 3px rgba(0, 0, 0, 0.1);
-  -webkit-box-shadow: 3px 3px rgba(0, 0, 0, 0.1);
-  box-shadow: 3px 3px rgba(0, 0, 0, 0.1);
-  outline: none;
-  cursor: pointer;
-  border-top: none;
+  margin-top: 0;
+  padding: 0.08rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(122, 59, 46, 0.1);
+  color: $accent;
+  font-family: $sans;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-// Settled on moving the import of syntax highlighting to the bottom of the CSS
-// ... Otherwise it really bloats up the top of the CSS file and makes it difficult to find the start
+.record h3 {
+  margin: 0;
+  font-family: $serif;
+  font-size: 1.22rem;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.record-role {
+  margin: 0.2rem 0 0;
+  color: $muted;
+  font-family: $sans;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.record p,
+.systems p,
+.bench li {
+  margin: 0.35rem 0 0;
+  color: $muted;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.systems p {
+  margin: 0;
+}
+
+.systems strong {
+  color: $ink;
+  font-weight: 650;
+}
+
+.bench li {
+  position: relative;
+  margin: 0;
+  padding: 0.62rem 0 0.62rem 0;
+  border-bottom: 1px solid $line;
+}
+
+.missing .lede {
+  margin-top: 0.85rem;
+}
+
+.missing .back {
+  display: inline-block;
+  margin-top: 1.4rem;
+  color: $accent;
+  font-family: $sans;
+  font-size: 0.95rem;
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: $accent-soft;
+  text-underline-offset: 0.18em;
+}
+
+.missing .back:hover {
+  text-decoration-color: $accent;
+}
+
+.colophon {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: 3.5rem;
+  padding: 1.15rem 0 2.4rem;
+  border-top: 1px solid $line;
+  color: $faint;
+  font-family: $sans;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.colophon p {
+  margin: 0;
+}
+
+.colophon-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.95rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.colophon a:hover {
+  color: $ink;
+}
+
+.uk-tab {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.35rem;
+  margin: 1.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uk-tab > * > a {
+  display: block;
+  padding: 0.28rem 0.6rem;
+  border-radius: 999px;
+  color: $faint;
+  font-family: $sans;
+  font-size: 0.78rem;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.uk-tab > * > a:hover {
+  color: $ink;
+  background: rgba(28, 25, 21, 0.04);
+}
+
+.uk-tab > .uk-active > a {
+  color: $bg;
+  background: $ink;
+}
+
+.uk-switcher {
+  margin: 0.55rem 0 1.3rem;
+  padding: 0;
+  list-style: none;
+}
+
+.uk-switcher > li {
+  display: none;
+}
+
+.uk-switcher > li.uk-active,
+.uk-switcher > li:first-child {
+  display: block;
+}
+
+.uk-switcher:has(> li.uk-active) > li:first-child:not(.uk-active) {
+  display: none;
+}
+
+.practice {
+  display: grid;
+  grid-template-columns: 7.2rem 1fr;
+  gap: 0.55rem 1rem;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid $line;
+}
+
+.practice dt {
+  margin: 0;
+  padding-top: 0.15rem;
+  color: $faint;
+  font-family: $sans;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.practice dd {
+  margin: 0;
+  color: $ink;
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+@include mobile {
+  .mast,
+  .colophon,
+  .log-item,
+  .practice,
+  .profile-top,
+  .record li,
+  .systems li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mast {
+    gap: 0.85rem;
+    align-items: flex-start;
+  }
+
+  .log-item,
+  .practice,
+  .record li,
+  .systems li {
+    gap: 0.25rem;
+  }
+
+  .log-item time,
+  .record-when,
+  .systems span {
+    padding-top: 0;
+  }
+
+  .profile-frame {
+    width: 6.4rem;
+    height: 8rem;
+  }
+
+  .intro h1 {
+    max-width: none;
+  }
+}
+
+.lifecycle {
+  margin: 1.75rem 0 0.5rem;
+}
+
+.lifecycle-ring {
+  max-width: 17.5rem;
+  margin: 0 auto 0.35rem;
+}
+
+.lifecycle-ring svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lifecycle-orbit {
+  fill: none;
+  stroke: rgba(28, 25, 21, 0.16);
+  stroke-width: 1.5;
+}
+
+.lifecycle-node {
+  fill: $bg;
+  stroke: rgba(28, 25, 21, 0.28);
+  stroke-width: 1.5;
+}
+
+.lifecycle-node.is-on {
+  fill: $accent;
+  stroke: $accent;
+}
+
+.lifecycle-dot {
+  fill: $accent;
+}
+
+.entry .lifecycle-hint {
+  margin: 0 0 0.85rem;
+  color: $faint;
+  font-family: $sans;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.entry .lifecycle-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.entry .lifecycle-steps li {
+  margin: 0;
+  border-top: 1px solid $line;
+}
+
+.entry .lifecycle-steps li::marker {
+  content: none;
+}
+
+.lifecycle-steps button {
+  display: block;
+  width: 100%;
+  padding: 0.8rem 0.15rem 0.85rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lifecycle-steps button:hover .lifecycle-name,
+.lifecycle-steps li.is-on .lifecycle-name {
+  color: $accent;
+}
+
+.lifecycle-name {
+  display: block;
+  font-family: $serif;
+  font-size: 1.2rem;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+
+.lifecycle-kicker {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: $faint;
+  font-family: $sans;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lifecycle-steps li.is-on .lifecycle-kicker {
+  color: $accent;
+}
+
+.lifecycle-body {
+  display: block;
+  margin-top: 0.25rem;
+  color: $muted;
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lifecycle-motion {
+    display: none;
+  }
+}
+
+@media print {
+  .skip,
+  .mast nav,
+  .colophon,
+  .post-end {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+    color: #1a1612;
+  }
+}
+
 @import "highlights";
-@import "svg-icons";

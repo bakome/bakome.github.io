@@ -1,71 +1,70 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <title>{% if page.title %}{{ page.title }} – {% endif %}{{ site.name }} – {{ site.description }}</title>
+    <title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.name }}</title>
 
     {% include meta.html %}
 
-    <!--[if lt IE 9]>
-      <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-    <![endif]-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..650;1,6..72,450&display=swap" />
 
     <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
-    <link rel="alternate" type="application/rss+xml" title="{{ site.name }} - {{ site.description }}" href="{{ site.baseurl }}/feed.xml" />
-
-    <!-- Created with Jekyll Now - http://github.com/barryclark/jekyll-now -->
-      <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/assets/css/tabs.css" />
-
-    <link rel="icon" type="image/svg+xml" href="{{ "/favicon.svg" | prepend: site.baseurl | prepend: site.url }}" />
-    <link rel="shortcut icon" href="{{ "/favicon.ico" | prepend: site.baseurl | prepend: site.url }}" />
+    <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="{{ site.baseurl }}/feed.xml" />
+    <link rel="icon" type="image/svg+xml" href="{{ "/favicon.svg" | relative_url }}" />
   </head>
 
   <body>
-    <div class="wrapper-masthead">
-      <div class="container">
-        <header class="masthead clearfix">
-          <a href="{{ site.baseurl }}/" class="site-avatar"><img src="{{ site.avatar }}" /></a>
+    <a class="skip" href="#main">Skip to content</a>
 
-          <div class="site-info">
-            <h1 class="site-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></h1>
-            <p class="site-description">{{ site.description }}</p>
-          </div>
+    <div class="shell">
+      <header class="mast">
+        <a class="brand" href="{{ "/" | relative_url }}">
+          <span class="portrait">
+            <img src="{{ site.avatar | relative_url }}" alt="" width="64" height="64">
+          </span>
+          <span>
+            <span class="brand-name">Bako</span>
+            <span class="brand-role">{{ site.role }}</span>
+          </span>
+        </a>
 
-          <nav>
-            <a href="{{ site.baseurl }}/">Blog</a>
-            <a href="{{ site.baseurl }}/about">About</a>
-          </nav>
-        </header>
-      </div>
-    </div>
+        <nav aria-label="Primary">
+          <a href="{{ "/" | relative_url }}" {% if page.url == "/" %}aria-current="page"{% endif %}>Notes</a>
+          <a href="{{ "/about/" | relative_url }}" {% if page.url contains "/about" %}aria-current="page"{% endif %}>About</a>
+        </nav>
+      </header>
 
-    <div id="main" role="main" class="container">
-      {{ content }}
-    </div>
+      <main id="main">
+        {{ content }}
+      </main>
 
-    <div class="wrapper-footer">
-      <div class="container">
-        <footer class="footer">
-
-		  {% for heuristic in site.heuristics %}
-			<div class="footer-widget-item">
-
-			  <h4>&#8220;{{ heuristic.title }}&#8221;</h4>
-
-			  <div class="footer-widget-item-content">
-				{{ heuristic.content }}
-			  </div>
-			</div>
-		  {% endfor %}
-
-		  <hr />
-
-          {% include svg-icons.html %}
-        </footer>
-      </div>
+      <footer class="colophon">
+        <p>{{ site.name }}</p>
+        <ul class="colophon-links">
+          {% if site.footer-links.github %}
+            <li><a href="https://github.com/{{ site.footer-links.github }}">GitHub</a></li>
+          {% endif %}
+          {% if site.footer-links.linkedin %}
+            <li><a href="https://www.linkedin.com/in/{{ site.footer-links.linkedin }}">LinkedIn</a></li>
+          {% endif %}
+          {% if site.footer-links.twitter %}
+            <li><a href="https://x.com/{{ site.footer-links.twitter }}">X</a></li>
+          {% endif %}
+          {% if site.codecare %}
+            <li><a href="{{ site.codecare }}">CodeCare</a></li>
+          {% endif %}
+          {% if site.footer-links.email %}
+            <li><a href="mailto:{{ site.footer-links.email }}">Email</a></li>
+          {% endif %}
+          <li><a href="{{ "/feed.xml" | relative_url }}">Feed</a></li>
+        </ul>
+      </footer>
     </div>
 
     {% include analytics.html %}
-    <script src="{{ site.baseurl }}/assets/js/uikit.min.js"></script>
-    <script src="{{ site.baseurl }}/assets/js/tabs-activator.js"></script>
+    <script src="{{ "/assets/js/tabs-activator.js" | relative_url }}"></script>
+    <script src="{{ "/assets/js/lifecycle.js" | relative_url }}"></script>
+    <script src="{{ "/assets/js/heuristics.js" | relative_url }}"></script>
   </body>
 </html>

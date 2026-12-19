@@ -1,11 +1,36 @@
-window.addEventListener('load', function () {
-    const switcher = document.querySelectorAll('.uk-switcher');
+(function () {
+  function activate(tabs, panels, index) {
+    tabs.forEach(function (tab, i) {
+      var on = i === index;
+      tab.classList.toggle("uk-active", on);
+      var link = tab.querySelector("a");
+      if (link) link.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    panels.forEach(function (panel, i) {
+      panel.classList.toggle("uk-active", i === index);
+    });
+  }
 
-    for (let index = 0; index < switcher.length; index++) {
-        let switcherTabs = switcher[index].querySelectorAll('li');
+  document.querySelectorAll(".uk-tab").forEach(function (tablist) {
+    var panels = tablist.nextElementSibling;
+    if (!panels || !panels.classList.contains("uk-switcher")) return;
 
-        if (switcherTabs) {
-            switcherTabs[0].className = "uk-active";
-        }
-    }
-});
+    var tabs = Array.prototype.slice.call(tablist.children);
+    var items = Array.prototype.slice.call(panels.children);
+
+    tablist.setAttribute("role", "tablist");
+    tabs.forEach(function (tab, i) {
+      var link = tab.querySelector("a");
+      if (link) {
+        link.setAttribute("role", "tab");
+        link.setAttribute("href", "#lang-" + i);
+      }
+      tab.addEventListener("click", function (event) {
+        event.preventDefault();
+        activate(tabs, items, i);
+      });
+    });
+
+    activate(tabs, items, 0);
+  });
+})();

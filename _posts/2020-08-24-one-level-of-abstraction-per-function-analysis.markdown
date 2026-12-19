@@ -2,7 +2,7 @@
 layout: post
 title:  "One level of abstraction per function - Simplification"
 date:   2025-12-07 16:40:50 +0100
-categories: Code Quality
+categories: ["Code Quality"]
 ---
 
 Writing code is all about abstractions. Abstraction helps programmers write better, well-designed code.
@@ -31,10 +31,7 @@ Let's try to simplify a couple of examples to help break down and understand thi
 
 In this example, we will explain the principle in the context of order processing, specifically the order shipping feature. Let's do it:
 
-<div style="font-size: 0.85em; color: #666; margin-bottom: 15px; padding: 8px 12px; background-color: #f5f5f5; border-left: 3px solid #999; border-radius: 3px;">
-<strong>ℹ️ Note:</strong> Code examples in this article were syntax-checked and completed with AI assistance to ensure correctness across multiple programming languages.
-<span style="float: right; cursor: help;" uk-tooltip="title: Code examples were syntax-checked and completed with AI assistance; pos: left">ℹ️</span>
-</div>
+<p class="aside-note"><strong>Note.</strong> Code examples in this article were syntax-checked and completed with AI assistance to ensure correctness across multiple programming languages.</p>
 
 <div>
 
@@ -284,8 +281,6 @@ fn ship_order(order: &mut Order) {
 {% endcodetabs %}
 </div>
 
-<div style="text-align: right; position: relative; padding-bottom: 10px">
-</div>
 <div id="bad-example-1" hidden>
 <div>
 
@@ -911,10 +906,7 @@ Every line in the ship method is now at the same level of detail as the other li
 
 In this example, we will demonstrate the principle using a user registration feature. This will show how to properly separate concerns when creating a new user account.
 
-<div style="font-size: 0.85em; color: #666; margin-bottom: 15px; padding: 8px 12px; background-color: #f5f5f5; border-left: 3px solid #999; border-radius: 3px;">
-<strong>ℹ️ Note:</strong> Code examples in this article were syntax-checked and completed with AI assistance to ensure correctness across multiple programming languages.
-<span style="float: right; cursor: help;" uk-tooltip="title: Code examples were syntax-checked and completed with AI assistance; pos: left">ℹ️</span>
-</div>
+<p class="aside-note"><strong>Note.</strong> Code examples in this article were syntax-checked and completed with AI assistance to ensure correctness across multiple programming languages.</p>
 
 <div>
 {% codetabs %}
@@ -1699,10 +1691,7 @@ Much better! The register user method now clearly shows each step at the same le
 
 In this example, we will demonstrate the principle using a payment processing feature. This will illustrate how to properly separate concerns when processing a customer payment.
 
-<div style="font-size: 0.85em; color: #666; margin-bottom: 15px; padding: 8px 12px; background-color: #f5f5f5; border-left: 3px solid #999; border-radius: 3px;">
-<strong>ℹ️ Note:</strong> Code examples in this article were syntax-checked and completed with AI assistance to ensure correctness across multiple programming languages.
-<span style="float: right; cursor: help;" uk-tooltip="title: Code examples were syntax-checked and completed with AI assistance; pos: left">ℹ️</span>
-</div>
+<p class="aside-note"><strong>Note.</strong> Code examples in this article were syntax-checked and completed with AI assistance to ensure correctness across multiple programming languages.</p>
 
 <div>
 {% codetabs %}
